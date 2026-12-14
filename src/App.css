@@ -274,3 +274,35 @@ body {
     box-shadow: 0 5px 0 #a84b00, 0 10px 30px rgba(251, 119, 1, 0.75);
   }
 }
+
+.btn {
+  position: relative;
+}
+
+.btn-badge {
+  position: absolute;
+  top: -11px;
+  right: 12px;
+  background: var(--yel);
+  color: #000000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  transform: rotate(3deg);
+  z-index: 2;
+}
+
+.head-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titles span {
+  display: block;
+}
