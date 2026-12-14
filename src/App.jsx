@@ -8,6 +8,7 @@ const LINKS = [
     url: 'https://temu.to/k/eqtvk69ilvb',
     icon: '🛍️',
     styleClass: 'b-temu',
+    badge: 'ТОП НАХОДКИ 🔥',
   },
   {
     id: 'tg',
@@ -53,6 +54,7 @@ function LinkButton({ item }) {
       rel="noopener noreferrer"
       className={`btn ${item.styleClass}`}
     >
+      {item.badge && <span className="btn-badge">{item.badge}</span>}
       <div className="b-left">
         <span className="ico">{item.icon}</span>
         <div>
