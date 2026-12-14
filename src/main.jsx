@@ -1,3 +1,6 @@
+import '@fontsource/montserrat/700.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/montserrat/900.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
