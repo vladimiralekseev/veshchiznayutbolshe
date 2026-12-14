@@ -254,3 +254,23 @@ body {
     right: -45px;
   }
 }
+
+.b-temu {
+  background: linear-gradient(180deg, #ff922e 0%, #fb7701 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 0 #a84b00, 0 8px 22px rgba(251, 119, 1, 0.45);
+  animation: temu-pulse 2.5s infinite;
+}
+
+.b-temu:active {
+  box-shadow: 0 1px 0 #a84b00;
+}
+
+@keyframes temu-pulse {
+  0%, 100% {
+    box-shadow: 0 5px 0 #a84b00, 0 8px 20px rgba(251, 119, 1, 0.4);
+  }
+  50% {
+    box-shadow: 0 5px 0 #a84b00, 0 10px 30px rgba(251, 119, 1, 0.75);
+  }
+}

@@ -2,6 +2,14 @@ import { useState } from 'react';
 
 const LINKS = [
   {
+    id: 'temu',
+    title: 'Товары из видео',
+    desc: 'Все гаджеты, находки и спасатели из роликов',
+    url: 'https://temu.to/k/eqtvk69ilvb',
+    icon: '🛍️',
+    styleClass: 'b-temu',
+  },
+  {
     id: 'tg',
     title: 'Telegram-канал',
     desc: 'Жёстко, смешно и по делу • @VeshchiZnayutBolshe',
