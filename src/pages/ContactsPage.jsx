@@ -1,9 +1,16 @@
+import Seo from '../components/Seo.jsx';
+
 export default function ContactsPage() {
   const tgUrl = 'https://t.me' + '/VeshchiZnayutBolshe';
   const igUrl = 'https://instagram.com' + '/veshchiznayutbolshe/';
 
   return (
     <div className="page-container narrow-page">
+        <Seo
+        title="Заказать сайт, контент или упаковку соцсетей — Контакты ВЗБ"
+        description="Связаться для заказа разработки лендинга, создания AI/3D-видеоконтента, ведения соцсетей под ключ или рекламной интеграции. Быстрый ответ в Telegram."
+        path="/contacts"
+      />
       <div className="section-header">
         <h1 className="page-title">На связи</h1>
         <p className="page-subtitle">

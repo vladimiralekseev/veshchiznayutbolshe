@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Seo from '../components/Seo.jsx';
 
 const BIO_LINKS = [
   {
@@ -53,6 +54,11 @@ export default function LinksBioPage() {
 
   return (
     <div className="bio-page-wrapper">
+      <Seo
+        title="Все ссылки, кейсы и товары из видео — Вещи Знают Больше 🔥"
+        description="Портфолио контент-креатора и разработчика: примеры 3D-роликов в TikTok, YouTube Shorts, Instagram Reels, связь в Telegram и подборка товаров из обзоров."
+        path="/links"
+      />
       <div className="wrap">
         <div className="head">
           <div className="sticker st-l">Я видел всё!</div>

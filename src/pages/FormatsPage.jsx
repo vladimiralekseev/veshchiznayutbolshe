@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Seo from '../components/Seo.jsx';
 
 const FORMATS_LIST = [
   {
@@ -45,6 +46,11 @@ const FORMATS_LIST = [
 export default function FormatsPage() {
   return (
     <div className="page-container">
+        <Seo
+        title="Услуги и форматы: создание контента, лендинги и соцсети под ключ — ВЗБ"
+        description="Заказать создание 3D/AI-роликов, разработку продающего лендинга или упаковку соцсетей под ключ. Нативные обзоры товаров и производство контента для бизнеса."
+        path="/formats"
+      />
       <div className="section-header">
         <h1 className="page-title">Форматы и сотрудничество</h1>
         <p className="page-subtitle">
