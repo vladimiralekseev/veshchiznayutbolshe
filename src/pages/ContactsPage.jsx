@@ -1,4 +1,7 @@
 export default function ContactsPage() {
+  const tgUrl = 'https://t.me' + '/VeshchiZnayutBolshe';
+  const igUrl = 'https://instagram.com' + '/veshchiznayutbolshe/';
+
   return (
     <div className="page-container narrow-page">
       <div className="section-header">
@@ -10,7 +13,7 @@ export default function ContactsPage() {
 
       <div className="links">
         <a
-          href="https://t.me"
+          href={tgUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="btn b-tg"
@@ -26,7 +29,7 @@ export default function ContactsPage() {
         </a>
 
         <a
-          href="https://instagram.com"
+          href={igUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="btn b-ig"

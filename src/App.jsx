@@ -52,7 +52,7 @@ function MainLayout() {
         <div className="footer-inner">
           <div>© {new Date().getFullYear()} Вещи Знают Больше • Все права защищены</div>
           <div className="footer-nav">
-            <Link to="/links">Страница для соцсетей (/links)</Link>
+            <Link to="/links">Все ссылки 🔥</Link>
             <Link to="/contacts">Сотрудничество</Link>
           </div>
         </div>
