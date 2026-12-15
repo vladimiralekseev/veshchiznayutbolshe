@@ -1,123 +1,77 @@
 import { useState } from 'react';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  NavLink,
+  Outlet,
+} from 'react-router-dom';
+import HomePage from './pages/HomePage.jsx';
+import FormatsPage from './pages/FormatsPage.jsx';
+import ContactsPage from './pages/ContactsPage.jsx';
+import LinksBioPage from './pages/LinksBioPage.jsx';
 
-const LINKS = [
-  {
-    id: 'temu',
-    title: 'Товары из видео',
-    desc: 'Все гаджеты, находки и спасатели из роликов',
-    url: 'https://temu.to/k/eqtvk69ilvb',
-    icon: '🛍️',
-    styleClass: 'b-temu',
-    badge: 'ТОП НАХОДКИ 🔥',
-    isSponsored: true,
-  },
-  {
-    id: 'tg',
-    title: 'Telegram-канал',
-    desc: 'Жёстко, смешно и по делу • @VeshchiZnayutBolshe',
-    url: 'https://t.me',
-    icon: '✈️',
-    styleClass: 'b-tg',
-  },
-  {
-    id: 'yt',
-    title: 'YouTube — Полные тесты',
-    desc: 'Большие разоблачения и обзоры',
-    url: 'https://youtube.com',
-    icon: '▶️',
-    styleClass: 'b-yt',
-  },
-  {
-    id: 'ig',
-    title: 'Instagram — 3D-обзоры',
-    desc: 'Рилсы и закулисье проекта',
-    url: 'https://instagram.com',
-    icon: '📸',
-    styleClass: 'b-ig',
-  },
-  {
-    id: 'tt',
-    title: 'TikTok — Секреты еды и техники',
-    desc: '@veshchiznayutbolshe',
-    url: 'https://tiktok.com',
-    icon: '🎵',
-    styleClass: 'b-tt',
-  },
-];
+function MainLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
-const TAGS = ['🔍 Разоблачения', '💡 Факты', '🎯 Тайны', '🔒 Секреты'];
-
-function LinkButton({ item }) {
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel={item.isSponsored ? 'noopener noreferrer nofollow sponsored' : 'noopener noreferrer'}
-      className={`btn ${item.styleClass}`}
-      aria-label={`${item.title} — ${item.desc}`}
-    >
-      {item.badge && <span className="btn-badge">{item.badge}</span>}
-      <div className="b-left">
-        <span className="ico" aria-hidden="true">{item.icon}</span>
-        <div>
-          <span className="b-title">{item.title}</span>
-          <span className="b-desc">{item.desc}</span>
+    <div className="site-shell">
+      <header className="navbar">
+        <div className="nav-inner">
+          <Link to="/" className="nav-brand" onClick={closeMenu}>
+            <img src="/avatar.png" alt="ВЗБ" className="nav-logo" />
+            <span>ВЕЩИ ЗНАЮТ БОЛЬШЕ</span>
+          </Link>
+
+          <button
+            className="burger-btn"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Открыть меню"
+          >
+            {menuOpen ? '✕' : '☰'}
+          </button>
+
+          <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>
+            <NavLink to="/" end onClick={closeMenu}>Главная</NavLink>
+            <NavLink to="/formats" onClick={closeMenu}>Форматы и цены</NavLink>
+            <NavLink to="/contacts" onClick={closeMenu}>На связи</NavLink>
+            <Link to="/links" className="nav-cta" onClick={closeMenu}>
+              Все ссылки 🔥
+            </Link>
+          </nav>
         </div>
-      </div>
-      <span className="arr" aria-hidden="true">➔</span>
-    </a>
+      </header>
+
+      <main className="site-main">
+        <Outlet />
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div>© {new Date().getFullYear()} Вещи Знают Больше • Все права защищены</div>
+          <div className="footer-nav">
+            <Link to="/links">Страница для соцсетей (/links)</Link>
+            <Link to="/contacts">Сотрудничество</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
 
 export default function App() {
-  const [imgError, setImgError] = useState(false);
-
   return (
-    <main className="wrap">
-      <header className="head-section">
-        <div className="head">
-          <div className="sticker st-l">Я видел всё!</div>
-          <div className="ava">
-            {!imgError ? (
-              <img
-                src="/avatar.png"
-                alt="Логотип канала Вещи Знают Больше"
-                width="130"
-                height="130"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <span role="img" aria-label="Луковица">🧅</span>
-            )}
-          </div>
-          <div className="sticker st-r">Я знаю правду!</div>
-        </div>
-
-        <h1 className="titles">
-          <span className="t1">ВЕЩИ</span>
-          <span className="t2">ЗНАЮТ</span>
-          <span className="t3">БОЛЬШЕ</span>
-          <span className="sub">Говорящие вещи раскрывают секреты 🤫</span>
-        </h1>
-      </header>
-
-      <section className="tags" aria-label="Рубрики канала">
-        {TAGS.map((tag, index) => (
-          <span key={index} className="tag">
-            {tag}
-          </span>
-        ))}
-      </section>
-
-      <nav className="links" aria-label="Официальные ссылки и товары">
-        {LINKS.map((link) => (
-          <LinkButton key={link.id} item={link} />
-        ))}
-      </nav>
-
-      <footer className="foot">
-        © {new Date().getFullYear()} Вещи Знают Больше • Все права защищены
-      </footer>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/formats" element={<FormatsPage />} />
+          <Route path="/contacts" element={<ContactsPage />} />
+        </Route>
+        <Route path="/links" element={<LinksBioPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
